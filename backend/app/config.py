@@ -2,7 +2,10 @@ import os
 from pydantic import BaseModel
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_DB_PATH = os.path.join(BACKEND_DIR, "syndatax.db").replace("\\", "/")
+if os.getenv("VERCEL"):
+    DEFAULT_DB_PATH = "/tmp/syndatax.db"
+else:
+    DEFAULT_DB_PATH = os.path.join(BACKEND_DIR, "syndatax.db").replace("\\", "/")
 
 class Settings(BaseModel):
     PROJECT_NAME: str = "SynDatax DNA Engineering Suite"
