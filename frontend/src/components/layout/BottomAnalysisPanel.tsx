@@ -23,7 +23,13 @@ import {
   Info,
 } from 'lucide-react';
 
-export const BottomAnalysisPanel: React.FC = () => {
+export type BottomTab = 'features' | 'stats' | 'translation' | 'restriction' | 'primers' | 'cloning';
+
+interface BottomAnalysisPanelProps {
+  requestedTab?: { tab: BottomTab; nonce: number } | null;
+}
+
+export const BottomAnalysisPanel: React.FC<BottomAnalysisPanelProps> = ({ requestedTab }) => {
   const {
     plasmids,
     activePlasmidId,
@@ -51,9 +57,14 @@ export const BottomAnalysisPanel: React.FC = () => {
   const activePlasmid = plasmids.find((p) => p.id === activePlasmidId);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<
-    'features' | 'stats' | 'translation' | 'restriction' | 'primers' | 'cloning'
-  >('features');
+  const [activeTab, setActiveTab] = useState<BottomTab>('features');
+
+  useEffect(() => {
+    if (requestedTab?.tab) {
+      setActiveTab(requestedTab.tab);
+      setIsOpen(true);
+    }
+  }, [requestedTab]);
 
   // Restriction UI local state
   const [restrictionSubTab, setRestrictionSubTab] = useState<'gel' | 'fragments'>('gel');

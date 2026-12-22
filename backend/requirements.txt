@@ -1,0 +1,16 @@
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+SQLAlchemy==2.0.58
+aiosqlite==0.22.1
+python-multipart==0.0.32
+biopython==1.88
+primer3-py==2.4.0
+pydna==5.5.16
+numpy==2.2.6
+networkx==3.4.2
+pydivsufsort==0.0.20
+seguid==0.2.1
+sgffp==0.22.1
+opencloning-linkml==1.0.0
+xmltodict==1.0.4

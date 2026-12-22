@@ -18,7 +18,8 @@ import {
   CloningHistoryEntry,
 } from '../types/dna';
 
-const API_BASE = '/api';
+const RAW_API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const API_BASE = RAW_API_URL ? `${RAW_API_URL.replace(/\/$/, '')}/api` : '/api';
 
 export const dnaApi = {
   async listPlasmids(): Promise<PlasmidDocument[]> {

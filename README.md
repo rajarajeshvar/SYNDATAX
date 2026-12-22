@@ -44,3 +44,18 @@ Frontend build check:
 Set-Location frontend
 npm run build
 ```
+
+---
+
+## Deployment
+
+SynDatax ships with ready-to-use production deployment configs:
+
+- **One-Click Full Stack (Render Blueprint):** Connect this repo to Render using [`render.yaml`](./render.yaml). It deploys:
+  - `syndatax-api` — Dockerized FastAPI backend (`backend/Dockerfile`) with Biopython, Primer3-py, pydna, and SQLite auto-seeding (or set `DATABASE_URL` to PostgreSQL).
+  - `syndatax-web` — Static Vite frontend automatically wired to the API via `VITE_API_URL`.
+- **Frontend on Vercel + Backend on Railway/Render:**
+  1. Deploy `backend/` with `backend/Dockerfile` and copy the public backend URL.
+  2. Import the repo into Vercel (configured via [`vercel.json`](./vercel.json)) and set `VITE_API_URL` to your backend URL (see [`frontend/.env.example`](./frontend/.env.example)).
+  3. Set `CORS_ORIGINS` on the backend to your deployed frontend origin (comma-separated).
+- **Direct Studio Link:** `/` opens the smooth landing page; `#studio` or `?app=1` jumps straight into the DNA Studio.

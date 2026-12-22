@@ -1,10 +1,14 @@
 import React from 'react';
 import { useDnaStore } from '../../store/dnaStore';
 import { dnaApi } from '../../services/api';
-import { Dna, Download, Upload, Undo2, Redo2 } from 'lucide-react';
+import { Dna, Download, Upload, Undo2, Redo2, Home } from 'lucide-react';
 import { formatBp } from '../../utils/dnaUtils';
 
-export const AppHeader: React.FC = () => {
+interface AppHeaderProps {
+  onGoHome?: () => void;
+}
+
+export const AppHeader: React.FC<AppHeaderProps> = ({ onGoHome }) => {
   const {
     plasmids,
     activePlasmidId,
@@ -39,8 +43,13 @@ export const AppHeader: React.FC = () => {
     <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-blue-200 bg-white px-5 text-slate-800 select-none shadow-[0_2px_0_rgba(220,38,38,0.12)]">
       {/* Brand & Active Document Summary */}
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-red-600 text-white shadow-sm">
+        <button
+          type="button"
+          onClick={onGoHome}
+          title="Back to SynDatax Home"
+          className="group flex items-center gap-2.5 rounded-lg pr-1.5 transition-opacity hover:opacity-85 focus:outline-none"
+        >
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-red-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Dna className="h-4.5 w-4.5" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -51,7 +60,19 @@ export const AppHeader: React.FC = () => {
               DNA STUDIO
             </span>
           </div>
-        </div>
+        </button>
+
+        {onGoHome && (
+          <button
+            type="button"
+            onClick={onGoHome}
+            title="Return to Landing Page"
+            className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+          >
+            <Home className="h-3 w-3" />
+            <span>Home</span>
+          </button>
+        )}
 
         <div className="h-6 w-px bg-slate-200" />
 

@@ -69,3 +69,135 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
 }
+
+/* Smooth GPU-accelerated motion primitives for the landing page & studio transitions */
+@keyframes sd-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sd-spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sd-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes sd-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sd-studio-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sd-pulse-ring {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+.sd-spin-slow {
+  animation: sd-spin-slow 46s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.sd-spin-reverse-slow {
+  animation: sd-spin-reverse-slow 64s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.sd-float {
+  animation: sd-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sd-float-delayed {
+  animation: sd-float 6.5s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+.sd-fade-up {
+  animation: sd-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sd-studio-enter {
+  animation: sd-studio-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sd-pulse-ring {
+  animation: sd-pulse-ring 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.sd-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.sd-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sd-hero-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.11) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-spin-slow,
+  .sd-spin-reverse-slow,
+  .sd-float,
+  .sd-float-delayed,
+  .sd-fade-up,
+  .sd-studio-enter,
+  .sd-pulse-ring {
+    animation: none !important;
+  }
+  .sd-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

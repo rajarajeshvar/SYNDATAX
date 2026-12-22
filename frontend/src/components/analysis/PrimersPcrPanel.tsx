@@ -50,46 +50,6 @@ export const PrimersPcrPanel: React.FC = () => {
 
   const [subTab, setSubTab] = useState<'design' | 'pcr' | 'gel'>('design');
 
-  useEffect(() => {
-    const demo = new URLSearchParams(window.location.search).get('primers');
-    if (!demo || !activePlasmidId) return;
-    const t = setTimeout(() => {
-      if (demo === 'design') {
-        runPrimerDesign({
-          product_size_min: 150,
-          product_size_max: 800,
-          primer_min_size: 18,
-          primer_opt_size: 20,
-          primer_max_size: 25,
-          tm_min: 57,
-          tm_opt: 60,
-          tm_max: 65,
-          num_return: 5,
-        });
-      } else if (demo === 'pcr' || demo === 'gel') {
-        runPrimerDesign({
-          product_size_min: 150,
-          product_size_max: 800,
-          primer_min_size: 18,
-          primer_opt_size: 20,
-          primer_max_size: 25,
-          tm_min: 57,
-          tm_opt: 60,
-          tm_max: 65,
-          num_return: 3,
-        });
-      }
-    }, 800);
-    return () => clearTimeout(t);
-  }, [activePlasmidId]);
-
-  useEffect(() => {
-    const demo = new URLSearchParams(window.location.search).get('primers');
-    if ((demo === 'pcr' || demo === 'gel') && primerDesignResult?.pairs?.length && !pcrResult) {
-      loadDesignedPairIntoPcr(0);
-    }
-  }, [primerDesignResult]);
-
   // Design parameters
   const [targetStart, setTargetStart] = useState<string>('');
   const [targetEnd, setTargetEnd] = useState<string>('');
